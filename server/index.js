@@ -28,29 +28,32 @@ app.use(express.json({ limit: '32kb' }));
 
 function validateContact(body) {
   const errors = {};
-  const { name, phone, email, comment } = body ?? {};
+  const { name, phone, email } = body ?? {};
+  const messageRaw = body?.message ?? body?.comment;
 
   if (!name || typeof name !== 'string' || name.trim().length < 2) {
     errors.name = 'Please enter your name (at least 2 characters)';
   }
 
-  if (!phone || typeof phone !== 'string' || phone.trim().length < 6) {
-    errors.phone = 'Please enter a valid phone number';
+  if (phone != null && String(phone).trim() !== '') {
+    if (typeof phone !== 'string' || phone.trim().length < 6) {
+      errors.phone = 'Please enter a valid phone number';
+    }
   }
 
   if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     errors.email = 'Please enter a valid email';
   }
 
-  if (!comment || typeof comment !== 'string' || comment.trim().length < 5) {
-    errors.comment = 'Please enter a short comment (at least 5 characters)';
+  if (!messageRaw || typeof messageRaw !== 'string' || messageRaw.trim().length < 5) {
+    errors.message = 'Please enter a short message (at least 5 characters)';
   }
 
   const data = {
     name: typeof name === 'string' ? name.trim() : '',
     phone: typeof phone === 'string' ? phone.trim() : '',
     email: typeof email === 'string' ? email.trim() : '',
-    comment: typeof comment === 'string' ? comment.trim() : '',
+    message: typeof messageRaw === 'string' ? messageRaw.trim() : '',
   };
 
   return {
@@ -132,7 +135,7 @@ app.get('/api/health', async (_req, res) => {
 app.get('/api/contact', (_req, res) => {
   res.json({
     ok: true,
-    message: 'Contact API is running. Send POST with JSON: name, phone, email, comment.',
+    message: 'Contact API is running. Send POST with JSON: name, email, message (phone optional).',
   });
 });
 
@@ -184,13 +187,20 @@ app.post('/api/contact', async (req, res) => {
   const ownerEmail = process.env.OWNER_EMAIL;
   const siteName = process.env.SITE_NAME || 'Portfolio';
 
+  const phoneLine = data.phone
+    ? `<p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>`
+    : '';
+  const phoneListItem = data.phone
+    ? `<li>Phone: ${escapeHtml(data.phone)}</li>`
+    : '';
+
   const ownerHtml = `
     <h2>New inquiry from the website</h2>
     <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>
+    ${phoneLine}
     <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-    <p><strong>Comment:</strong></p>
-    <p>${escapeHtml(data.comment).replace(/\n/g, '<br>')}</p>
+    <p><strong>Message:</strong></p>
+    <p>${escapeHtml(data.message).replace(/\n/g, '<br>')}</p>
   `;
 
   const userHtml = `
@@ -199,11 +209,11 @@ app.post('/api/contact', async (req, res) => {
     <p><strong>Your details:</strong></p>
     <ul>
       <li>Name: ${escapeHtml(data.name)}</li>
-      <li>Phone: ${escapeHtml(data.phone)}</li>
+      ${phoneListItem}
       <li>Email: ${escapeHtml(data.email)}</li>
     </ul>
-    <p><strong>Your comment:</strong></p>
-    <p>${escapeHtml(data.comment).replace(/\n/g, '<br>')}</p>
+    <p><strong>Your message:</strong></p>
+    <p>${escapeHtml(data.message).replace(/\n/g, '<br>')}</p>
     <p>We will get back to you soon.</p>
   `;
 

@@ -35,6 +35,18 @@ export default function Contact() {
                   {c.githubLink}
                 </a>
               </li>
+              <li>
+                <span>{c.linkedin}</span>
+                <a href={contacts.linkedin} target="_blank" rel="noreferrer">
+                  {c.linkedinLink}
+                </a>
+              </li>
+              <li>
+                <span>{c.cv}</span>
+                <a href={contacts.cv} download>
+                  {c.cvLink}
+                </a>
+              </li>
             </ul>
           </div>
 

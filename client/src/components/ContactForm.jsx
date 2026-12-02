@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { apiUrl } from '../config/api';
 import { useLanguage } from '../context/LanguageContext';
 
-const initialForm = { name: '', phone: '', email: '', comment: '' };
+const initialForm = { name: '', phone: '', email: '', message: '' };
 
 export default function ContactForm() {
   const { t, lang } = useLanguage();
@@ -37,14 +37,14 @@ export default function ContactForm() {
     if (!form.name.trim() || form.name.trim().length < 2) {
       clientErrors.name = translateApi('Please enter your name (at least 2 characters)');
     }
-    if (!form.phone.trim() || form.phone.trim().length < 6) {
+    if (form.phone.trim() && form.phone.trim().length < 6) {
       clientErrors.phone = translateApi('Please enter a valid phone number');
     }
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       clientErrors.email = translateApi('Please enter a valid email address');
     }
-    if (!form.comment.trim() || form.comment.trim().length < 10) {
-      clientErrors.comment = translateApi('Comment must be at least 10 characters');
+    if (!form.message.trim() || form.message.trim().length < 5) {
+      clientErrors.message = translateApi('Please enter a short message (at least 5 characters)');
     }
     if (Object.keys(clientErrors).length > 0) {
       setStatus('error');
@@ -98,7 +98,9 @@ export default function ContactForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="phone">{f.phone}</label>
+        <label htmlFor="phone">
+          {f.phone} <span className="label-optional">({f.optional})</span>
+        </label>
         <input
           id="phone"
           name="phone"
@@ -108,8 +110,6 @@ export default function ContactForm() {
           placeholder={f.phonePlaceholder}
           disabled={status === 'loading'}
           aria-invalid={!!fieldErrors.phone}
-          minLength={6}
-          required
         />
         {fieldErrors.phone && <span className="field-error">{fieldErrors.phone}</span>}
       </div>
@@ -131,20 +131,20 @@ export default function ContactForm() {
       </div>
 
       <div className="form-row">
-        <label htmlFor="comment">{f.comment}</label>
+        <label htmlFor="message">{f.message}</label>
         <textarea
-          id="comment"
-          name="comment"
+          id="message"
+          name="message"
           rows={5}
-          value={form.comment}
+          value={form.message}
           onChange={handleChange}
-          placeholder={f.commentPlaceholder}
+          placeholder={f.messagePlaceholder}
           disabled={status === 'loading'}
-          aria-invalid={!!fieldErrors.comment}
-          minLength={10}
+          aria-invalid={!!fieldErrors.message}
+          minLength={5}
           required
         />
-        {fieldErrors.comment && <span className="field-error">{fieldErrors.comment}</span>}
+        {fieldErrors.message && <span className="field-error">{fieldErrors.message}</span>}
       </div>
 
       <button type="submit" className="btn btn--primary btn--block" disabled={status === 'loading'}>

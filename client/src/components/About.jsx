@@ -1,4 +1,4 @@
-import { stack } from '../data/shared';
+import { skillGroups } from '../data/shared';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function About() {
@@ -11,50 +11,20 @@ export default function About() {
         <h2 className="section__title">{about.title}</h2>
         <p className="section__lead">{profile.about}</p>
 
-        <div className="grid grid--about">
-          <article className="card">
-            <h3>{about.stack}</h3>
-            <ul className="tags">
-              {stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="card">
-            <h3>{about.experience}</h3>
-            <ul className="timeline">
-              {profile.experience.map((item) => (
-                <li key={item.period + item.title}>
-                  <span className="timeline__period">{item.period}</span>
-                  <strong>{item.title}</strong>
-                  <p>{item.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="card">
-            <h3>{about.education}</h3>
-            <ul className="timeline">
-              {profile.education.map((item) => (
-                <li key={item.period + item.title}>
-                  <span className="timeline__period">{item.period}</span>
-                  <strong>{item.title}</strong>
-                  <p>{item.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="card">
-            <h3>{about.directions}</h3>
-            <ul className="list">
-              {profile.directions.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
+        <div className="skills-block">
+          <h3 className="skills-block__title">{about.stack}</h3>
+          <div className="grid grid--skills">
+            {skillGroups.map((group) => (
+              <article className="card" key={group.id}>
+                <h4>{about.skillGroups[group.id]}</h4>
+                <ul className="tags">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

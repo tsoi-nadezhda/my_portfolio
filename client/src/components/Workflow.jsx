@@ -19,7 +19,7 @@ export default function Workflow() {
             </ol>
           </article>
 
-          <article className="card card--accent">
+          <article className="card">
             <h3>{workflow.aiTitle}</h3>
             <ul className="list">
               {workflow.aiUsage.map((item) => (
