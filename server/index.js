@@ -97,19 +97,22 @@ async function sendBrevoEmail({ to, subject, html, text, replyTo }) {
 }
 
 app.get('/api/health', async (_req, res) => {
+  const rawKey = (process.env.BREVO_API_KEY || '').trim();
   const health = {
     ok: true,
     ai: Boolean(process.env.OPENAI_API_KEY),
     mail: missingEnv.length === 0,
+    // last 6 chars only — so we can verify Render has the right key without exposing it
+    brevoKeyEndsWith: rawKey ? rawKey.slice(-6) : null,
     brevo: null,
   };
 
-  if (process.env.BREVO_API_KEY) {
+  if (rawKey) {
     try {
       const brevoRes = await fetch('https://api.brevo.com/v3/account', {
         headers: {
           accept: 'application/json',
-          'api-key': process.env.BREVO_API_KEY.trim(),
+          'api-key': rawKey,
         },
       });
       const body = await brevoRes.text();
