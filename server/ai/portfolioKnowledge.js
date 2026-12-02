@@ -12,15 +12,16 @@ CV: downloadable PDF on the Contact page
 Summary: Developer focused on quality UI, readable code, and predictable delivery. Works in a team and independently — from prototype to production.
 
 Stack:
-- Frontend: React, TypeScript, JavaScript, HTML5, CSS3, SCSS Modules
+- Frontend: React, TypeScript, JavaScript, SCSS, Shadow DOM
 - State: Redux, Redux Toolkit
 - Backend: Node.js, Express, REST API
 - Databases: PostgreSQL, MongoDB, SQL
-- Auth/Security: Session Authentication, OAuth 2.0, Password Hashing, CORS
-- Automation: Puppeteer, Cheerio
-- Deployment: Docker, GitHub, Vercel, Render, Azure Pipelines
-- Tools: Git, Postman, Vite, Figma
-- Additional: Java, Spring Boot, Shadow DOM
+- Auth/Security: OAuth 2.0, JWT, CORS, CSRF, Sessions
+- Web Scraping & Automation: Puppeteer, Cheerio, ZenRows
+- Cloud & Infrastructure: Vercel, Render, Docker, Caddy, DuckDNS
+- Version Control & CI/CD: Git, GitHub, Azure Pipelines
+- Development Tools: Postman, Vite, Figma
+- AI Development Tools: ChatGPT, Cursor
 
 Experience:
 - 2024–2025: Full Stack Developer at Feelter (Tel Aviv, Israel). Built commercial web apps, UGC moderation platform, hotel analytics dashboards, REST APIs for hotel statistics, Shadow DOM media carousel, automated scrapers (Puppeteer/Cheerio). Stack: React, TypeScript, JavaScript, Redux, Node.js, Express, MongoDB, Chart.js, Blueprint UI.
@@ -38,22 +39,13 @@ Personal projects:
 - Developer Portfolio: React, TypeScript, Node.js, Express, i18n EN/RU, Vercel + Render (https://github.com/tsoi-nadezhda/my_portfolio)
 
 Commercial projects — Feelter:
-- UGC Moderation Platform: React, Redux, TypeScript, Blueprint UI
-- Hotel Analytics Dashboard: React, TypeScript, Chart.js, Blueprint UI
+- UGC Moderation & Hotel Analytics Platform: React, Redux, TypeScript, Chart.js, Blueprint UI, REST API
 - Hotel Statistics API: Node.js, TypeScript, Express
 - Automated Web Scraping System: Node.js, Express, Puppeteer, Cheerio
 - Custom Media Carousel: JavaScript, Shadow DOM
 
-Educational projects:
-- College Management System: React, Redux, TypeScript, Java, Spring Boot
-
 How she works: clarifies goals first, small iterations, maintainable code, tests edge cases.
 AI-assisted development: uses AI to accelerate development, debugging, refactoring, and documentation; validates generated code for correctness, security, performance, and maintainability; makes architectural decisions based on project requirements; tests AI-assisted implementations and investigates unexpected behavior; keeps ownership of code quality and technical decisions.
-
-Infrastructure (this portfolio):
-- GitHub repository → Vercel (React frontend) and Render (Node.js API)
-- Contact emails via Brevo transactional API (no SMTP on Render free tier)
-- Secrets via platform env vars (Vercel + Render); CORS limited to Vercel origins
 
 For hiring: open to contact via the website form, email, Telegram, LinkedIn, GitHub, or CV download. Encourage employers to use the contact form for role inquiries.
 `.trim();

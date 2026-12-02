@@ -8,7 +8,6 @@ export const translations = {
       { id: 'experience', label: 'Experience' },
       { id: 'projects', label: 'Projects' },
       { id: 'workflow', label: 'How I work' },
-      { id: 'infrastructure', label: 'Infrastructure' },
       { id: 'contact', label: 'Contact' },
     ],
     hero: {
@@ -21,7 +20,7 @@ export const translations = {
       role: 'Full Stack Developer',
       tagline: 'React · TypeScript · Node.js · PostgreSQL',
       about:
-        'I build full-stack web applications, REST APIs, authentication systems, and database-driven solutions — from development to production deployment.',
+        'I am a Full Stack Software Developer with professional experience in building web applications. I now integrate AI into my engineering workflow to improve productivity, solve complex technical challenges, and build reliable, maintainable software.',
       education: [
         {
           period: '2021 — 2022',
@@ -51,10 +50,11 @@ export const translations = {
         backend: 'Backend',
         databases: 'Databases',
         security: 'Authentication & Security',
-        automation: 'Automation',
-        infrastructure: 'Deployment & Infrastructure',
+        automation: 'Web Scraping & Automation',
+        infrastructure: 'Cloud & Infrastructure',
+        cicd: 'Version Control & CI/CD',
         tools: 'Development Tools',
-        additional: 'Additional Knowledge',
+        aiTools: 'AI Development Tools',
       },
       education: 'Education',
     },
@@ -131,42 +131,12 @@ export const translations = {
         'Use AI as a development tool while maintaining ownership of code quality and technical decisions.',
       ],
     },
-    infrastructure: {
-      title: 'Infrastructure',
-      lead:
-        'This portfolio is deployed with a split frontend/backend setup on modern cloud platforms.',
-      diagramLabel: 'Deployment architecture diagram',
-      diagram: {
-        source: 'Source code',
-        email: 'Email API',
-      },
-      points: [
-        {
-          title: 'Deployment',
-          text: 'The React client is hosted on Vercel. The Express API runs on Render. Both deploy from the same GitHub repository when changes are pushed to main.',
-        },
-        {
-          title: 'Environment variables',
-          text: 'Frontend build vars (such as VITE_API_URL) are set on Vercel. Backend secrets (BREVO_API_KEY, OWNER_EMAIL, MAIL_FROM, CORS origins) are configured on Render and never committed to the repository.',
-        },
-        {
-          title: 'API communication',
-          text: 'The browser calls the Render API over HTTPS for the contact form and AI assistant. CORS is restricted to the production Vercel origin and preview deployments.',
-        },
-        {
-          title: 'Email delivery',
-          text: 'Contact messages are sent through the Brevo transactional email API from the Node.js backend — no SMTP ports are required on Render’s free tier.',
-        },
-      ],
-    },
     projects: {
       personalTitle: 'Personal Projects',
       personalLead:
         'Independent full-stack applications and tools built outside commercial work.',
       commercialTitle: 'Commercial Projects — Feelter',
       commercialLead: 'Selected production work from Feelter — with a focus on what I did personally.',
-      educationalTitle: 'Educational Projects',
-      educationalLead: 'Course and practice projects that shaped my full-stack foundation.',
       contribution: 'My contribution',
       keyFeatures: 'Key features',
       projectScope: 'Project scope',
@@ -176,28 +146,20 @@ export const translations = {
       },
       commercialItems: [
         {
-          id: 'moderation',
-          title: 'UGC Moderation Platform',
+          id: 'ugcAnalytics',
+          title: 'UGC Moderation & Hotel Analytics Platform',
           type: 'Commercial project | Feelter',
-          description: 'Platform for managing and reviewing UGC content.',
+          description:
+            'Web applications for managing user-generated content and analyzing hotel performance through interactive dashboards, charts, tables, and filters.',
           personal: [
-            'Application architecture',
-            'React components development',
+            'Frontend application architecture',
+            'Reusable React components development',
             'REST API integration',
-            'Filters and tables implementation',
+            'State management with Redux',
+            'Interactive charts and data visualization',
+            'Dynamic tables and filtering',
             'Pagination',
-            'Loading and error handling',
-          ],
-        },
-        {
-          id: 'dashboard',
-          title: 'Hotel Analytics Dashboard',
-          type: 'Commercial project | Feelter',
-          description: 'Dashboard with interactive charts, tables, and filters for hotel analytics.',
-          personal: [
-            'React components development',
-            'Charts, tables and filters implementation',
-            'Loading and error handling',
+            'Loading states and error handling',
           ],
         },
         {
@@ -232,25 +194,8 @@ export const translations = {
           ],
         },
       ],
-      educationalItems: [
-        {
-          id: 'college',
-          title: 'College Management System',
-          type: 'Educational project',
-          description: 'System for managing students, courses, and teachers.',
-          personal: [
-            'Application architecture',
-            'Layout and React components',
-            'REST API integration',
-            'Testing and debugging',
-            'Loading and error handling',
-          ],
-        },
-      ],
       tech: {
-        college: ['React', 'Redux', 'TypeScript', 'CSS', 'Fetch API', 'Java', 'Spring Boot'],
-        dashboard: ['React', 'TypeScript', 'Chart.js', 'Blueprint UI'],
-        moderation: ['React', 'Redux', 'TypeScript', 'Blueprint UI'],
+        ugcAnalytics: ['React', 'Redux', 'TypeScript', 'Chart.js', 'Blueprint UI', 'REST API'],
         carousel: ['JavaScript', 'HTML', 'CSS', 'Shadow DOM'],
         scrapers: ['Node.js', 'Express', 'Puppeteer', 'Cheerio'],
         hotels: ['Node.js', 'TypeScript', 'Express'],
@@ -414,7 +359,6 @@ export const translations = {
       { id: 'experience', label: 'Опыт' },
       { id: 'projects', label: 'Проекты' },
       { id: 'workflow', label: 'Как работаю' },
-      { id: 'infrastructure', label: 'Инфраструктура' },
       { id: 'contact', label: 'Контакты' },
     ],
     hero: {
@@ -427,7 +371,7 @@ export const translations = {
       role: 'Full Stack разработчик',
       tagline: 'React · TypeScript · Node.js · PostgreSQL',
       about:
-        'Разрабатываю full-stack веб-приложения, REST API, системы аутентификации и решения на базе данных — от проектирования до развёртывания в production-среде.',
+        'Я Full Stack разработчик с коммерческим опытом создания веб-приложений. Сейчас я активно интегрирую ИИ в процесс разработки для повышения продуктивности, решения сложных технических задач и создания надёжного, легко поддерживаемого программного обеспечения.',
       education: [
         {
           period: '2021 — 2022',
@@ -457,10 +401,11 @@ export const translations = {
         backend: 'Backend',
         databases: 'Databases',
         security: 'Authentication & Security',
-        automation: 'Automation',
-        infrastructure: 'Deployment & Infrastructure',
+        automation: 'Web Scraping & Automation',
+        infrastructure: 'Cloud & Infrastructure',
+        cicd: 'Version Control & CI/CD',
         tools: 'Development Tools',
-        additional: 'Additional Knowledge',
+        aiTools: 'AI Development Tools',
       },
       education: 'Образование',
     },
@@ -537,42 +482,12 @@ export const translations = {
         'Использую AI как инструмент разработки, сохраняя ответственность за качество кода и технические решения.',
       ],
     },
-    infrastructure: {
-      title: 'Инфраструктура',
-      lead:
-        'Это портфолио развёрнуто с разделением frontend/backend на современных облачных платформах.',
-      diagramLabel: 'Схема архитектуры деплоя',
-      diagram: {
-        source: 'Исходный код',
-        email: 'Email API',
-      },
-      points: [
-        {
-          title: 'Деплой',
-          text: 'React-клиент размещён на Vercel. Express API работает на Render. Оба деплоятся из одного GitHub-репозитория при пуше в main.',
-        },
-        {
-          title: 'Переменные окружения',
-          text: 'Frontend-переменные сборки (например VITE_API_URL) задаются на Vercel. Секреты backend (BREVO_API_KEY, OWNER_EMAIL, MAIL_FROM, CORS) — на Render и не попадают в репозиторий.',
-        },
-        {
-          title: 'Связь API',
-          text: 'Браузер обращается к Render API по HTTPS для формы контактов и AI-ассистента. CORS ограничен production-доменом Vercel и preview-деплоями.',
-        },
-        {
-          title: 'Доставка email',
-          text: 'Сообщения формы отправляются через Brevo transactional API из Node.js backend — без SMTP-портов на бесплатном тарифе Render.',
-        },
-      ],
-    },
     projects: {
       personalTitle: 'Личные проекты',
       personalLead:
         'Самостоятельные full-stack приложения и инструменты вне коммерческой работы.',
       commercialTitle: 'Коммерческие проекты — Feelter',
       commercialLead: 'Избранные production-задачи из Feelter — с акцентом на личный вклад.',
-      educationalTitle: 'Учебные проекты',
-      educationalLead: 'Курсовые и практические проекты, сформировавшие full-stack базу.',
       contribution: 'Мой вклад',
       keyFeatures: 'Ключевые возможности',
       projectScope: 'Объём проекта',
@@ -582,28 +497,20 @@ export const translations = {
       },
       commercialItems: [
         {
-          id: 'moderation',
-          title: 'UGC-платформа модерации',
+          id: 'ugcAnalytics',
+          title: 'UGC-модерация и аналитика отелей',
           type: 'Коммерческий проект | Feelter',
-          description: 'Платформа для управления и проверки UGC-контента.',
+          description:
+            'Веб-приложения для управления пользовательским контентом и анализа показателей отелей через интерактивные дашборды, графики, таблицы и фильтры.',
           personal: [
-            'Архитектура приложения',
-            'Разработка React-компонентов',
+            'Архитектура frontend-приложения',
+            'Разработка переиспользуемых React-компонентов',
             'Интеграция REST API',
-            'Фильтры и таблицы',
+            'Управление состоянием на Redux',
+            'Интерактивные графики и визуализация данных',
+            'Динамические таблицы и фильтрация',
             'Пагинация',
-            'Обработка загрузки и ошибок',
-          ],
-        },
-        {
-          id: 'dashboard',
-          title: 'Аналитический дашборд отелей',
-          type: 'Коммерческий проект | Feelter',
-          description: 'Дашборд с интерактивными графиками, таблицами и фильтрами.',
-          personal: [
-            'Разработка React-компонентов',
-            'Графики, таблицы и фильтры',
-            'Обработка загрузки и ошибок',
+            'Состояния загрузки и обработка ошибок',
           ],
         },
         {
@@ -638,25 +545,8 @@ export const translations = {
           ],
         },
       ],
-      educationalItems: [
-        {
-          id: 'college',
-          title: 'Система управления колледжем',
-          type: 'Учебный проект',
-          description: 'Система для управления студентами, курсами и преподавателями.',
-          personal: [
-            'Архитектура приложения',
-            'Вёрстка и React-компоненты',
-            'Интеграция REST API',
-            'Тестирование и отладка',
-            'Обработка загрузки и ошибок',
-          ],
-        },
-      ],
       tech: {
-        college: ['React', 'Redux', 'TypeScript', 'CSS', 'Fetch API', 'Java', 'Spring Boot'],
-        dashboard: ['React', 'TypeScript', 'Chart.js', 'Blueprint UI'],
-        moderation: ['React', 'Redux', 'TypeScript', 'Blueprint UI'],
+        ugcAnalytics: ['React', 'Redux', 'TypeScript', 'Chart.js', 'Blueprint UI', 'REST API'],
         carousel: ['JavaScript', 'HTML', 'CSS', 'Shadow DOM'],
         scrapers: ['Node.js', 'Express', 'Puppeteer', 'Cheerio'],
         hotels: ['Node.js', 'TypeScript', 'Express'],

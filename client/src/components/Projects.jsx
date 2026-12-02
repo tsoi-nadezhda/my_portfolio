@@ -130,23 +130,6 @@ export default function Projects() {
           </div>
         </div>
       </section>
-
-      <section className="section" id="educational-projects">
-        <div className="container">
-          <h2 className="section__title">{projects.educationalTitle}</h2>
-          <p className="section__lead">{projects.educationalLead}</p>
-          <div className="grid grid--projects">
-            {projects.educationalItems.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                contributionLabel={projects.contribution}
-                techMap={projects.tech}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

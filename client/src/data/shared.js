@@ -1,7 +1,7 @@
 export const skillGroups = [
   {
     id: 'frontend',
-    items: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SCSS Modules'],
+    items: ['React', 'TypeScript', 'JavaScript', 'SCSS', 'Shadow DOM'],
   },
   {
     id: 'state',
@@ -17,23 +17,27 @@ export const skillGroups = [
   },
   {
     id: 'security',
-    items: ['Session Authentication', 'OAuth 2.0', 'Password Hashing', 'CORS'],
+    items: ['OAuth 2.0', 'JWT', 'CORS', 'CSRF', 'Sessions'],
   },
   {
     id: 'automation',
-    items: ['Puppeteer', 'Cheerio'],
+    items: ['Puppeteer', 'Cheerio', 'ZenRows'],
   },
   {
     id: 'infrastructure',
-    items: ['Docker', 'GitHub', 'Vercel', 'Render', 'Azure Pipelines'],
+    items: ['Vercel', 'Render', 'Docker', 'Caddy', 'DuckDNS'],
+  },
+  {
+    id: 'cicd',
+    items: ['Git', 'GitHub', 'Azure Pipelines'],
   },
   {
     id: 'tools',
-    items: ['Git', 'Postman', 'Vite', 'Figma'],
+    items: ['Postman', 'Vite', 'Figma'],
   },
   {
-    id: 'additional',
-    items: ['Java', 'Spring Boot', 'Shadow DOM'],
+    id: 'aiTools',
+    items: ['ChatGPT', 'Cursor'],
   },
 ];
 
@@ -53,7 +57,7 @@ export const contacts = {
 /** Fill in repo / demo URLs when ready. Empty values hide that button. */
 export const personalProjectLinks = {
   social: {
-    github: '',
+    github: 'https://github.com/tsoi-nadezhda/portfolio',
     live: '',
   },
   calculator: {
@@ -61,7 +65,7 @@ export const personalProjectLinks = {
     live: '',
   },
   testing: {
-    github: '',
+    github: 'https://github.com/tsoi-nadezhda/coupang_bot',
     live: '',
   },
   portfolio: {
