@@ -81,7 +81,7 @@ async function sendBrevoEmail({ to, subject, html, text, replyTo }) {
     headers: {
       accept: 'application/json',
       'content-type': 'application/json',
-      'api-key': process.env.BREVO_API_KEY,
+      'api-key': process.env.BREVO_API_KEY.trim(),
     },
     body: JSON.stringify(payload),
   });
@@ -96,12 +96,34 @@ async function sendBrevoEmail({ to, subject, html, text, replyTo }) {
   return res.json();
 }
 
-app.get('/api/health', (_req, res) => {
-  res.json({
+app.get('/api/health', async (_req, res) => {
+  const health = {
     ok: true,
     ai: Boolean(process.env.OPENAI_API_KEY),
     mail: missingEnv.length === 0,
-  });
+    brevo: null,
+  };
+
+  if (process.env.BREVO_API_KEY) {
+    try {
+      const brevoRes = await fetch('https://api.brevo.com/v3/account', {
+        headers: {
+          accept: 'application/json',
+          'api-key': process.env.BREVO_API_KEY.trim(),
+        },
+      });
+      const body = await brevoRes.text();
+      health.brevo = brevoRes.ok
+        ? 'ok'
+        : `error ${brevoRes.status}: ${body.slice(0, 300)}`;
+    } catch (err) {
+      health.brevo = `error: ${err.message}`;
+    }
+  } else {
+    health.brevo = 'missing BREVO_API_KEY';
+  }
+
+  res.json(health);
 });
 
 app.get('/api/contact', (_req, res) => {
@@ -206,9 +228,13 @@ app.post('/api/contact', async (req, res) => {
     console.error('Contact form error:', err.message);
 
     let message = 'Failed to send the message. Please try again later or contact us directly.';
-    if (err.status === 401 || /unauthorized|invalid.*key|api.?key/i.test(err.message)) {
-      message = 'Brevo API key is invalid or disabled. Check BREVO_API_KEY on Render.';
-    } else if (/sender|from|unrecognised/i.test(err.message)) {
+    if (/authorised_ips|unrecognised IP|unrecognized IP/i.test(err.message)) {
+      message =
+        'Brevo blocked this server IP. Disable Authorized IPs at https://app.brevo.com/security/authorised_ips';
+    } else if (err.status === 401 || /unauthorized|invalid.*key|api.?key/i.test(err.message)) {
+      message =
+        'Brevo rejected the API key (wrong key on Render, or Authorized IPs still enabled).';
+    } else if (/sender|from|unrecognised|unrecognized/i.test(err.message)) {
       message = 'Sender email may not be verified in Brevo. Check MAIL_FROM.';
     }
 
