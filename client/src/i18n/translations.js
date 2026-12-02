@@ -19,8 +19,11 @@ export const translations = {
       name: 'Nadezhda Tsoi',
       role: 'Full Stack Developer',
       tagline: 'React · TypeScript · Node.js · PostgreSQL',
-      about:
-        'I am a Full Stack Software Developer with professional experience in building web applications. I now integrate AI into my engineering workflow to improve productivity, solve complex technical challenges, and build reliable, maintainable software.',
+      about: [
+        'I am a Full Stack Software Developer with professional experience in building web applications. I integrate AI tools into my engineering workflow to improve productivity, solve complex technical challenges, and build reliable, easily maintainable software.',
+        'I am a fast learner, adaptable, and eager to explore new technologies, tools, and development approaches. I am passionate about continuous learning and professional growth.',
+        'I am looking to join a team of like-minded professionals where I can share knowledge, contribute to meaningful projects, learn from others, and continue building my career in the tech industry.',
+      ],
       education: [
         {
           period: '2021 — 2022',
@@ -372,8 +375,11 @@ export const translations = {
       name: 'Надежда Цой',
       role: 'Full Stack разработчик',
       tagline: 'React · TypeScript · Node.js · PostgreSQL',
-      about:
-        'Я Full Stack разработчик с коммерческим опытом создания веб-приложений. Сейчас я активно интегрирую ИИ в процесс разработки для повышения продуктивности, решения сложных технических задач и создания надёжного, легко поддерживаемого программного обеспечения.',
+      about: [
+        'Я Full Stack разработчик с профессиональным опытом создания веб-приложений. Интегрирую AI-инструменты в процесс разработки, чтобы повышать продуктивность, решать сложные технические задачи и создавать надёжное, легко поддерживаемое ПО.',
+        'Быстро учусь, легко адаптируюсь и с интересом осваиваю новые технологии, инструменты и подходы к разработке. Ценю непрерывное обучение и профессиональный рост.',
+        'Ищу команду единомышленников, где смогу делиться знаниями, участвовать в значимых проектах, учиться у других и продолжать строить карьеру в tech-индустрии.',
+      ],
       education: [
         {
           period: '2021 — 2022',

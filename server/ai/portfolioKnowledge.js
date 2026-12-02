@@ -9,7 +9,7 @@ GitHub: https://github.com/tsoi-nadezhda
 LinkedIn: https://www.linkedin.com/in/nadezhda-tsoi
 CV: downloadable PDF on the Contact page
 
-Summary: Developer focused on quality UI, readable code, and predictable delivery. Works in a team and independently — from prototype to production.
+Summary: Full Stack Software Developer with professional experience building web applications. Integrates AI tools into the engineering workflow to improve productivity, solve complex technical challenges, and build reliable, maintainable software. Fast learner, adaptable, passionate about continuous learning. Looking to join a team of like-minded professionals to share knowledge, contribute to meaningful projects, learn from others, and grow in tech.
 
 Stack:
 - Frontend: React, TypeScript, JavaScript, SCSS, Shadow DOM

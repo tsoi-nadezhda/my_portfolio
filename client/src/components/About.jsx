@@ -9,7 +9,13 @@ export default function About() {
     <section className="section" id="about">
       <div className="container">
         <h2 className="section__title">{about.title}</h2>
-        <p className="section__lead">{profile.about}</p>
+        <div className="section__lead about-lead">
+          {(Array.isArray(profile.about) ? profile.about : [profile.about]).map(
+            (paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ),
+          )}
+        </div>
 
         <div className="skills-block">
           <h3 className="skills-block__title">{about.stack}</h3>
