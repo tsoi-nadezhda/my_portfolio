@@ -5,7 +5,7 @@ A single-page portfolio with a contact form. Emails are sent to the site owner a
 ## Structure
 
 - `client/` — React (Vite)
-- `server/` — Express API + Nodemailer
+- `server/` — Express API + Brevo email API
 
 ## Getting started
 
@@ -16,7 +16,7 @@ cd server
 copy .env.example .env
 ```
 
-Fill in `.env` (SMTP and `OWNER_EMAIL`). For Gmail: enable 2FA and create an [app password](https://myaccount.google.com/apppasswords).
+Fill in `.env` with `BREVO_API_KEY`, `OWNER_EMAIL`, and `MAIL_FROM` (verified sender in Brevo).
 
 ```bash
 npm run dev
@@ -79,13 +79,20 @@ Redeploy after adding/changing (Vite bakes env at build time).
 
 ### Render — Environment Variables
 
-Set SMTP, `OWNER_EMAIL`, `OPENAI_API_KEY`, plus:
+**Important:** Render free tier blocks SMTP ports (`587`/`465`). Use the Brevo HTTPS API:
 
 ```
+BREVO_API_KEY=xkeysib-...
+OWNER_EMAIL=you@example.com
+MAIL_FROM=verified-sender@example.com
+SITE_NAME=My Portfolio
+CLIENT_ORIGIN2=https://your-app.vercel.app
 CLIENT_ORIGIN_PATTERNS=^https://my-portfolio.*\.vercel\.app$
 ```
 
-This allows all Vercel preview URLs (`my-portfolio-xxxxx.vercel.app`) without updating after each deploy.
+Do not set `PORT`. Redeploy after changing env vars.
+
+`CLIENT_ORIGIN_PATTERNS` allows all Vercel preview URLs without updating after each deploy.
 
 ## Build
 

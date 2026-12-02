@@ -3,18 +3,18 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
 import cors from 'cors';
-import nodemailer from 'nodemailer';
 
 import { askPortfolioAssistant, validateChatBody } from './ai/chat.js';
 import { corsOptions } from './cors.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: join(__dirname, '.env') });
+dotenv.config({ path: join(__dirname, '.env'), quiet: true });
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-const requiredEnv = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'OWNER_EMAIL', 'MAIL_FROM'];
+// Brevo HTTPS API — required on Render free tier (SMTP ports 587/465 are blocked)
+const requiredEnv = ['BREVO_API_KEY', 'OWNER_EMAIL', 'MAIL_FROM'];
 const missingEnv = requiredEnv.filter((key) => !process.env[key]);
 
 if (missingEnv.length > 0) {
@@ -25,18 +25,6 @@ if (missingEnv.length > 0) {
 
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '32kb' }));
-
-function createTransporter() {
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
-}
 
 function validateContact(body) {
   const errors = {};
@@ -51,23 +39,61 @@ function validateContact(body) {
   }
 
   if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-    errors.email = 'Please enter a valid email address';
+    errors.email = 'Please enter a valid email';
   }
 
-  if (!comment || typeof comment !== 'string' || comment.trim().length < 10) {
-    errors.comment = 'Comment must be at least 10 characters';
+  if (!comment || typeof comment !== 'string' || comment.trim().length < 5) {
+    errors.comment = 'Please enter a short comment (at least 5 characters)';
   }
+
+  const data = {
+    name: typeof name === 'string' ? name.trim() : '',
+    phone: typeof phone === 'string' ? phone.trim() : '',
+    email: typeof email === 'string' ? email.trim() : '',
+    comment: typeof comment === 'string' ? comment.trim() : '',
+  };
 
   return {
     valid: Object.keys(errors).length === 0,
     errors,
-    data: {
-      name: name?.trim(),
-      phone: phone?.trim(),
-      email: email?.trim(),
-      comment: comment?.trim(),
-    },
+    data,
   };
+}
+
+async function sendBrevoEmail({ to, subject, html, text, replyTo }) {
+  const siteName = process.env.SITE_NAME || 'Portfolio';
+  const from = process.env.MAIL_FROM;
+
+  const payload = {
+    sender: { name: siteName, email: from },
+    to: [{ email: to }],
+    subject,
+    htmlContent: html,
+    textContent: text,
+  };
+
+  if (replyTo) {
+    payload.replyTo = { email: replyTo };
+  }
+
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'api-key': process.env.BREVO_API_KEY,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    const err = new Error(`Brevo API ${res.status}: ${body}`);
+    err.status = res.status;
+    throw err;
+  }
+
+  return res.json();
 }
 
 app.get('/api/health', (_req, res) => {
@@ -132,7 +158,6 @@ app.post('/api/contact', async (req, res) => {
 
   const ownerEmail = process.env.OWNER_EMAIL;
   const siteName = process.env.SITE_NAME || 'Portfolio';
-  const from = process.env.MAIL_FROM || process.env.SMTP_USER;
 
   const ownerHtml = `
     <h2>New inquiry from the website</h2>
@@ -158,10 +183,7 @@ app.post('/api/contact', async (req, res) => {
   `;
 
   try {
-    const transporter = createTransporter();
-
-    await transporter.sendMail({
-      from: `"${siteName}" <${from}>`,
+    await sendBrevoEmail({
       to: ownerEmail,
       replyTo: data.email,
       subject: `[${siteName}] New inquiry from ${data.name}`,
@@ -169,8 +191,7 @@ app.post('/api/contact', async (req, res) => {
       text: stripHtml(ownerHtml),
     });
 
-    await transporter.sendMail({
-      from: `"${siteName}" <${from}>`,
+    await sendBrevoEmail({
       to: data.email,
       subject: `[${siteName}] Copy of your message`,
       html: userHtml,
@@ -185,9 +206,9 @@ app.post('/api/contact', async (req, res) => {
     console.error('Contact form error:', err.message);
 
     let message = 'Failed to send the message. Please try again later or contact us directly.';
-    if (/Invalid login|Authentication failed/i.test(err.message)) {
-      message = 'SMTP login failed. Check SMTP_USER and SMTP_PASS in server .env / Render.';
-    } else if (/sender|from/i.test(err.message)) {
+    if (err.status === 401 || /unauthorized|invalid.*key|api.?key/i.test(err.message)) {
+      message = 'Brevo API key is invalid or disabled. Check BREVO_API_KEY on Render.';
+    } else if (/sender|from|unrecognised/i.test(err.message)) {
       message = 'Sender email may not be verified in Brevo. Check MAIL_FROM.';
     }
 
@@ -211,6 +232,6 @@ function stripHtml(html) {
   return html.replace(/<[^>]+>/g, '').replace(/\s+\n/g, '\n').trim();
 }
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server listening on port ${PORT}`);
 });
