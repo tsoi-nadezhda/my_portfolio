@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { apiUrl } from '../config/api';
 import { useLanguage } from '../context/LanguageContext';
 
 const initialForm = { name: '', phone: '', email: '', comment: '' };
-const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function ContactForm() {
   const { t, lang } = useLanguage();
@@ -54,7 +54,7 @@ export default function ContactForm() {
     }
 
     try {
-      const res = await fetch(`${apiUrl}/api/contact`, {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, lang }),

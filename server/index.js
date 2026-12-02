@@ -3,7 +3,7 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
 import cors from 'cors';
-import { BrevoClient } from '@getbrevo/brevo';
+import nodemailer from 'nodemailer';
 
 import { askPortfolioAssistant, validateChatBody } from './ai/chat.js';
 import { corsOptions } from './cors.js';
@@ -14,7 +14,7 @@ dotenv.config({ path: join(__dirname, '.env') });
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-const requiredEnv = ['BREVO_API_KEY', 'OWNER_EMAIL', 'MAIL_FROM'];
+const requiredEnv = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'OWNER_EMAIL', 'MAIL_FROM'];
 const missingEnv = requiredEnv.filter((key) => !process.env[key]);
 
 if (missingEnv.length > 0) {
@@ -26,9 +26,15 @@ if (missingEnv.length > 0) {
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '32kb' }));
 
-function createBrevoClient() {
-  return new BrevoClient({
-    apiKey: process.env.BREVO_API_KEY,
+function createTransporter() {
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT),
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: {
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+    },
   });
 }
 
@@ -65,7 +71,11 @@ function validateContact(body) {
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, ai: Boolean(process.env.OPENAI_API_KEY) });
+  res.json({
+    ok: true,
+    ai: Boolean(process.env.OPENAI_API_KEY),
+    mail: missingEnv.length === 0,
+  });
 });
 
 app.get('/api/contact', (_req, res) => {
@@ -122,7 +132,7 @@ app.post('/api/contact', async (req, res) => {
 
   const ownerEmail = process.env.OWNER_EMAIL;
   const siteName = process.env.SITE_NAME || 'Portfolio';
-  const from = process.env.MAIL_FROM;
+  const from = process.env.MAIL_FROM || process.env.SMTP_USER;
 
   const ownerHtml = `
     <h2>New inquiry from the website</h2>
@@ -148,40 +158,23 @@ app.post('/api/contact', async (req, res) => {
   `;
 
   try {
-    const brevo = createBrevoClient();
+    const transporter = createTransporter();
 
-    await brevo.transactionalEmails.sendTransacEmail({
-      sender: {
-        email: from,
-        name: siteName,
-      },
-      to: [
-        {
-          email: ownerEmail,
-        },
-      ],
-      replyTo: {
-        email: data.email,
-        name: data.name,
-      },
+    await transporter.sendMail({
+      from: `"${siteName}" <${from}>`,
+      to: ownerEmail,
+      replyTo: data.email,
       subject: `[${siteName}] New inquiry from ${data.name}`,
-      htmlContent: ownerHtml,
-      textContent: stripHtml(ownerHtml),
+      html: ownerHtml,
+      text: stripHtml(ownerHtml),
     });
 
-    await brevo.transactionalEmails.sendTransacEmail({
-      sender: {
-        email: from,
-        name: siteName,
-      },
-      to: [
-        {
-          email: data.email,
-        },
-      ],
+    await transporter.sendMail({
+      from: `"${siteName}" <${from}>`,
+      to: data.email,
       subject: `[${siteName}] Copy of your message`,
-      htmlContent: userHtml,
-      textContent: stripHtml(userHtml),
+      html: userHtml,
+      text: stripHtml(userHtml),
     });
 
     return res.json({
@@ -189,11 +182,18 @@ app.post('/api/contact', async (req, res) => {
       message: 'Message sent. A copy will be delivered to your email.',
     });
   } catch (err) {
-    console.error('Contact form error:', err);
+    console.error('Contact form error:', err.message);
+
+    let message = 'Failed to send the message. Please try again later or contact us directly.';
+    if (/Invalid login|Authentication failed/i.test(err.message)) {
+      message = 'SMTP login failed. Check SMTP_USER and SMTP_PASS in server .env / Render.';
+    } else if (/sender|from/i.test(err.message)) {
+      message = 'Sender email may not be verified in Brevo. Check MAIL_FROM.';
+    }
 
     return res.status(500).json({
       success: false,
-      message: 'Failed to send the message. Please try again later or contact us directly.',
+      message,
     });
   }
 });
