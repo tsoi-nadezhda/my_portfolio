@@ -33,9 +33,9 @@ Education:
 - 2013–2017: Don State Technical University, Bachelor of Applied Informatics
 
 Personal projects:
-- Social Networking Application: React, TypeScript, Redux Toolkit, Node.js, Express, PostgreSQL, auth, posts/likes/follow
-- Product Profitability Calculator: React, TypeScript, Vite, Node.js, Express, PostgreSQL — marketplace margins, ROAS, costs
-- Product Testing Platform (in development): Node.js, TypeScript, PostgreSQL — campaigns, participants, payments, disputes
+- Social Networking Application: React, TypeScript, Redux Toolkit, Node.js, Express, PostgreSQL, auth, posts/likes/follow. Frontend on GitHub Pages needs the local API (otherwise only a spinner). Full live demo available upon request. Repo: https://github.com/tsoi-nadezhda/portfolio
+- Product Profitability Calculator: React, TypeScript, Vite, Node.js, Express, PostgreSQL — marketplace margins, ROAS, costs. Private repo https://github.com/tsoi-nadezhda/coupang_app (access upon request).
+- Product Testing Platform (private repo https://github.com/tsoi-nadezhda/coupang_bot — access upon request): Node.js, TypeScript, PostgreSQL — campaigns, participants, payments, disputes
 - Developer Portfolio: React, TypeScript, Node.js, Express, i18n EN/RU, Vercel + Render (https://github.com/tsoi-nadezhda/my_portfolio)
 
 Commercial projects — Feelter:

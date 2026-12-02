@@ -61,7 +61,7 @@ export const personalProjectLinks = {
     live: '',
   },
   calculator: {
-    github: '',
+    github: 'https://github.com/tsoi-nadezhda/coupang_app',
     live: '',
   },
   testing: {

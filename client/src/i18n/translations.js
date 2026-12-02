@@ -205,8 +205,9 @@ export const translations = {
           id: 'social',
           title: 'Social Networking Application',
           type: 'Personal Project | Full Stack Development',
+          status: 'Full demo upon request',
           description:
-            'A full-stack social networking application with user authentication, profile management, social interactions, and a REST API connected to a relational database.',
+            'A full-stack social networking application with user authentication, profile management, social interactions, and a REST API connected to a relational database. The frontend is hosted on GitHub Pages, but without the local API it only shows a loading spinner. I can start the backend and walk through a live demo upon request.',
           featuresKind: 'features',
           features: [
             'User registration, authentication, and email verification.',
@@ -217,14 +218,15 @@ export const translations = {
             'Relational database design and management.',
             'Global state management and reusable UI components.',
           ],
-          buttons: ['github', 'live'],
+          buttons: ['github'],
         },
         {
           id: 'calculator',
           title: 'Product Profitability Calculator',
           type: 'Personal Project | Full Stack Business Application',
+          status: 'Private repository',
           description:
-            'A business application designed to calculate product profitability, analyze expenses, evaluate advertising efficiency, and support data-driven pricing decisions for marketplace sellers.',
+            'A business application designed to calculate product profitability, analyze expenses, evaluate advertising efficiency, and support data-driven pricing decisions for marketplace sellers. The GitHub repository is private; access can be shared upon request.',
           featuresKind: 'features',
           features: [
             'Product profitability and margin calculations.',
@@ -235,15 +237,15 @@ export const translations = {
             'Product management and configurable calculation parameters.',
             'Persistent data storage and REST API integration.',
           ],
-          buttons: ['github', 'live'],
+          buttons: ['github'],
         },
         {
           id: 'testing',
           title: 'Product Testing Platform',
           type: 'Personal Project | Backend & Business Process Automation',
-          status: 'In Development',
+          status: 'Private repository',
           description:
-            'A platform designed to manage product testing campaigns, coordinate participants, and automate business workflows.',
+            'A platform designed to manage product testing campaigns, coordinate participants, and automate business workflows. The GitHub repository is private; access can be shared upon request.',
           featuresKind: 'scope',
           features: [
             'User and role management.',
@@ -556,8 +558,9 @@ export const translations = {
           id: 'social',
           title: 'Социальная сеть',
           type: 'Личный проект | Full Stack разработка',
+          status: 'Полное демо по запросу',
           description:
-            'Full-stack социальная сеть с аутентификацией, профилями, социальными взаимодействиями и REST API на реляционной базе данных.',
+            'Full-stack социальная сеть с аутентификацией, профилями, социальными взаимодействиями и REST API на реляционной базе данных. Frontend размещён на GitHub Pages, но без локального API показывается только спиннер загрузки. Могу запустить backend и показать живое демо по запросу.',
           featuresKind: 'features',
           features: [
             'Регистрация, аутентификация и подтверждение email.',
@@ -568,14 +571,15 @@ export const translations = {
             'Проектирование и управление реляционной БД.',
             'Глобальное состояние и переиспользуемые UI-компоненты.',
           ],
-          buttons: ['github', 'live'],
+          buttons: ['github'],
         },
         {
           id: 'calculator',
           title: 'Калькулятор прибыльности товаров',
           type: 'Личный проект | Full Stack бизнес-приложение',
+          status: 'Приватный репозиторий',
           description:
-            'Бизнес-приложение для расчёта прибыльности товаров, анализа расходов, эффективности рекламы и принятия решений по ценообразованию для продавцов маркетплейсов.',
+            'Бизнес-приложение для расчёта прибыльности товаров, анализа расходов, эффективности рекламы и принятия решений по ценообразованию для продавцов маркетплейсов. Репозиторий на GitHub приватный; доступ могу открыть по запросу.',
           featuresKind: 'features',
           features: [
             'Расчёт прибыльности и маржинальности товаров.',
@@ -586,15 +590,15 @@ export const translations = {
             'Управление товарами и настраиваемые параметры расчёта.',
             'Хранение данных и интеграция с REST API.',
           ],
-          buttons: ['github', 'live'],
+          buttons: ['github'],
         },
         {
           id: 'testing',
           title: 'Платформа тестирования продуктов',
           type: 'Личный проект | Backend и автоматизация бизнес-процессов',
-          status: 'В разработке',
+          status: 'Приватный репозиторий',
           description:
-            'Платформа для управления кампаниями тестирования продуктов, координации участников и автоматизации бизнес-процессов.',
+            'Платформа для управления кампаниями тестирования продуктов, координации участников и автоматизации бизнес-процессов. Репозиторий на GitHub приватный; доступ могу открыть по запросу.',
           featuresKind: 'scope',
           features: [
             'Управление пользователями и ролями.',
